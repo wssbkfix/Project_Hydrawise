@@ -6,7 +6,7 @@ def displayComp(title, ListDict):
     root.title(title)
 
     ## Position parent window using geometry() 
-    window_width = 600 
+    window_width = 650 
     window_height = 400
 
     ## get monitor dimensions 

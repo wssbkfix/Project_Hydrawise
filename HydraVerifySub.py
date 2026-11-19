@@ -13,6 +13,7 @@ from gspread.exceptions  import SpreadsheetNotFound
 from gspread.exceptions  import WorksheetNotFound 
 import verifyExcelWorkbook as excl
 import readConfigFile as cfg
+import readExcelWorkbook as readxls
 
 ## 1- verify configuration 
 
@@ -52,11 +53,20 @@ def HydraVerifySub(type):
     ##verify input files (spreadsheets) 
   InputSchedule = Path + InputSchedule 
   msg = excl.verfiyExcelWorkbook(InputSchedule)
-  HydraDict['InputSchedule'].append(msg)
-
+  if msg == 'found':
+    min_date, max_date = readxls.readOnlyDateCol(HydraDict,"SCH",1)
+    HydraDict['InputSchedule'].append(f'{min_date} - {max_date}')
+  else:
+    HydraDict['InputSchedule'].append(msg)
+    
   InputUsage = Path + InputUsage 
   msg = excl.verfiyExcelWorkbook(InputUsage)
-  HydraDict['InputUsage'].append(msg)
+  if msg == 'found':
+    min_date, max_date = readxls.readOnlyDateCol(HydraDict,"SCH",1)
+    HydraDict['InputUsage'].append(f'{min_date} - {max_date}')
+  else:
+    HydraDict['InputUsage'].append(msg)
+
 
   try:
     gc = gspread.oauth()

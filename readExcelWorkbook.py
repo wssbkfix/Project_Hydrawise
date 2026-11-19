@@ -88,3 +88,35 @@ def getSheetType(sheetPath):
         return 'USG'
 
     return 'None'
+
+def readOnlyDateCol(HydraDict,Type,colIdx):
+    ## 1 - read config report 
+    Path = HydraDict['Path'][1]
+    if Type == 'SCH':
+        workBook = Path + HydraDict['InputSchedule'][1]
+    else: 
+        workBook = Path + HydraDict['InputUsage'][1]
+
+    ## 2 - read Excel input file 
+    wb = opxl.load_workbook(workBook)  ## assume shrubs represents all 3 sheets 
+    ws = wb['Shrubs'] 
+
+    # Assume dates are in column A, starting from row 2 (skipping header at row 1)
+    min_row = 2
+    max_row = ws.max_row
+
+    # Extract cell values, filtering out None or non-date entries if needed
+    date_values = [
+        ws.cell(row=row, column=colIdx).value
+        for row in range(min_row, max_row + 1)
+        if ws.cell(row=row, column=colIdx).value is not None
+    ]
+
+    if date_values:
+        min_date = min(date_values)
+        max_date = max(date_values)
+    else:
+        min_date = datetime.date.min 
+        max_date = datetime.date.min 
+
+    return min_date.strftime('%Y-%m-%d'), max_date.strftime('%Y-%m-%d')
