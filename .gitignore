@@ -25,3 +25,6 @@ __pycache__/
 
 # ignore all entries in the cnfigDir directory 
 ConfigDir/*.*
+
+# ignore all entries that begin with z_ (test or experimental files)
+Z_*
